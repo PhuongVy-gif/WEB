@@ -9,7 +9,7 @@ if (!isset($_GET['id']) || !isset($_SESSION['user_id'])) {
     exit();
 }
 $order_id = intval($_GET['id']);
-// Lấy thông tin đơn hàng, chỉ cho phép user xem đơn của mình
+// Check if the order belongs to the current user
 $stmt = $conn->prepare('SELECT * FROM orders WHERE id = ? AND user_id = ?');
 $stmt->execute([$order_id, $_SESSION['user_id']]);
 $order = $stmt->fetch(PDO::FETCH_ASSOC);
@@ -18,7 +18,7 @@ if (!$order) {
     include 'footer.php';
     exit();
 }
-// Lấy chi tiết sản phẩm trong đơn hàng
+// Get product details in order
 $stmt = $conn->prepare('SELECT od.*, p.name as product_name FROM order_details od LEFT JOIN products p ON od.product_id = p.id WHERE od.order_id = ?');
 $stmt->execute([$order_id]);
 $order_details = $stmt->fetchAll(PDO::FETCH_ASSOC);

@@ -4,7 +4,7 @@ session_start();
 include 'header.php';
 include 'config/database.php';
 $product_id = isset($_GET['id']) ? intval($_GET['id']) : 0;
-// Xử lý thêm vào giỏ hàng
+// Process add to cart
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['add_to_cart'])) {
     $pid = intval($_POST['product_id']);
     if (!isset($_SESSION['cart'])) $_SESSION['cart'] = [];
@@ -116,7 +116,7 @@ $images = $stmt->fetchAll(PDO::FETCH_ASSOC);
         <div class="line"></div>
       </div>
       <?php
-      // Lấy 10 sản phẩm cùng danh mục, loại trừ sản phẩm hiện tại
+// Get 10 products in the same category, excluding the current product
       $stmt = $conn->prepare('SELECT * FROM products WHERE category_id = ? AND id != ? ORDER BY created_at DESC LIMIT 10');
       $stmt->execute([$product['category_id'], $product['id']]);
       $similar_products = $stmt->fetchAll(PDO::FETCH_ASSOC);

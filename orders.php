@@ -44,7 +44,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['place_order'])) {
     }
 }
 
-// Lấy danh sách đơn hàng của user
+// Get the user's order list
 $orders = [];
 if (isset($_SESSION['user_id'])) {
     $stmt = $conn->prepare('SELECT * FROM orders WHERE user_id = ? ORDER BY created_at DESC');

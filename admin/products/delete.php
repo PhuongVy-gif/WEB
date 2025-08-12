@@ -12,18 +12,18 @@ $stmt = $conn->prepare('SELECT * FROM products WHERE id = ?');
 $stmt->execute([$id]);
 $product = $stmt->fetch(PDO::FETCH_ASSOC);
 if (!$product) {
-    // Chỉ xuất HTML nếu không tìm thấy sản phẩm
+// Only output HTML if product not found
     include '../admin_header.php';
     echo '<div class="container mt-4"><div class="alert alert-danger">Product not found.</div></div>';
     include '../admin_footer.php';
     exit();
 }
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    // Xóa thumbnail
+    // Delete thumbnail
     if ($product['thumbnail']) {
         @unlink('../../assets/images/product-images/'.$product['thumbnail']);
     }
-    // Xóa các ảnh phụ
+    // Delete the sub-images
     $stmt = $conn->prepare('SELECT image_url FROM product_images WHERE product_id = ?');
     $stmt->execute([$id]);
     $images = $stmt->fetchAll(PDO::FETCH_ASSOC);

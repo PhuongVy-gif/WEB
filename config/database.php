@@ -1,5 +1,6 @@
 <?php
-// config/database.php - Kết nối PDO đến database 'glasses'
+// config/database.php - Database connection
+// This file contains the database connection settings for the application.
 $servername = "localhost";
 $username = "root";
 $password = "";

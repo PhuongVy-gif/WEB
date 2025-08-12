@@ -12,7 +12,7 @@ $stmt = $conn->prepare('SELECT * FROM products WHERE id = ?');
 $stmt->execute([$id]);
 $product = $stmt->fetch(PDO::FETCH_ASSOC);
 if (!$product) {
-    // Chỉ xuất HTML nếu không tìm thấy sản phẩm
+    // Only output HTML if product not found
     include '../admin_header.php';
     echo '<div class="container mt-4"><div class="alert alert-danger">Product not found.</div></div>';
     include '../admin_footer.php';
@@ -32,16 +32,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $category_id = intval($_POST['category_id']);
     $updated_at = date('Y-m-d H:i:s');
     $thumbnail = $product['thumbnail'];
-    // Xử lý upload thumbnail mới
+    // Process new thumbnail upload
     if (isset($_FILES['thumbnail']) && $_FILES['thumbnail']['error'] == UPLOAD_ERR_OK) {
         $ext = pathinfo($_FILES['thumbnail']['name'], PATHINFO_EXTENSION);
         $thumbnail = uniqid('thumb_').'.'.$ext;
         move_uploaded_file($_FILES['thumbnail']['tmp_name'], '../../assets/images/product-images/'.$thumbnail);
     }
-    // Cập nhật sản phẩm
+    // Update product
     $stmt = $conn->prepare('UPDATE products SET name=?, price=?, descriptions=?, thumbnail=?, stock=?, category_id=?, updated_at=? WHERE id=?');
     $stmt->execute([$name, $price, $descriptions, $thumbnail, $stock, $category_id, $updated_at, $id]);
-    // Xử lý upload thêm ảnh mới
+    // Process new images upload
     if (!empty($_FILES['images']['name'][0])) {
         foreach ($_FILES['images']['name'] as $i => $imgName) {
             if ($_FILES['images']['error'][$i] == UPLOAD_ERR_OK) {
@@ -53,7 +53,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             }
         }
     }
-    // Xóa ảnh cũ nếu chọn
+    // Handle deletion of existing images
     if (!empty($_POST['delete_images'])) {
         foreach ($_POST['delete_images'] as $imgId) {
             $imgId = intval($imgId);
