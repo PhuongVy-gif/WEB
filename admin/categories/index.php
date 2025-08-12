@@ -5,7 +5,7 @@ if (!isset($_SESSION['user_id']) || !isset($_SESSION['role']) || $_SESSION['role
     header('Location: ../../authentication-login.php');
     exit();
 }
-// Xử lý thêm danh mục
+
 if (isset($_POST['add_category'])) {
     $name = trim($_POST['name']);
     if ($name !== '') {
@@ -17,7 +17,7 @@ if (isset($_POST['add_category'])) {
     }
 }
 
-// Xử lý xóa danh mục
+
 if (isset($_GET['delete'])) {
     include '../../config/database.php';
     $id = intval($_GET['delete']);
@@ -27,7 +27,7 @@ if (isset($_GET['delete'])) {
     exit();
 }
 
-// Xử lý sửa danh mục
+//Handle additional categories
 if (isset($_POST['edit_category'])) {
     $id = intval($_POST['id']);
     $name = trim($_POST['name']);
@@ -43,7 +43,6 @@ if (isset($_POST['edit_category'])) {
 include '../admin_header.php';
 include '../../config/database.php';
 
-// Lấy thông tin danh mục cần sửa (nếu có)
 $editCat = null;
 if (isset($_GET['edit'])) {
     $id = intval($_GET['edit']);
@@ -59,7 +58,7 @@ $categories = $stmt->fetchAll(PDO::FETCH_ASSOC);
 <div class="container mt-4">
     <h2 class="mb-4">Category Management</h2>
 
-    <!-- Form thêm/sửa danh mục -->
+
     <div class="card mb-4">
         <div class="card-body">
             <form method="post" class="row g-3">
