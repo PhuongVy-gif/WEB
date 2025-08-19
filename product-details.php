@@ -13,7 +13,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['add_to_cart'])) {
     } else {
         $_SESSION['cart'][$pid]++;
     }
-    echo '<script>setTimeout(function(){toastr.success("Đã thêm vào giỏ hàng!");}, 300);</script>';
+    echo '<script>setTimeout(function(){toastr.success("Added to cart!");}, 300);</script>';
 }
 $stmt = $conn->prepare('SELECT p.*, c.name as category_name FROM products p LEFT JOIN categories c ON p.category_id = c.id WHERE p.id = ?');
 $stmt->execute([$product_id]);

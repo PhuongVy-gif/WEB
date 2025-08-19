@@ -2,7 +2,7 @@
 session_start();
 include 'header.php';
 include 'config/database.php';
-// Xử lý thêm vào giỏ hàng
+// Fetch latest products
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['add_to_cart'])) {
     $product_id = intval($_POST['product_id']);
     if (!isset($_SESSION['cart'])) $_SESSION['cart'] = [];
@@ -11,11 +11,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['add_to_cart'])) {
     } else {
         $_SESSION['cart'][$product_id]++;
     }
-    echo '<script>setTimeout(function(){toastr.success("Đã thêm vào giỏ hàng!");}, 300);</script>';
+    echo '<script>setTimeout(function(){toastr.success("Added to cart!");}, 300);</script>';
 }
 ?>
 <style>
-/* Hiệu ứng hover cho sản phẩm giống Featured Products */
+
 .latest-product-card {
   transition: box-shadow 0.3s, transform 0.3s;
   box-shadow: 0 0 0 rgba(0,0,0,0);
@@ -87,7 +87,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['add_to_cart'])) {
         }
         </style>
           <?php
-          // Danh sách banner, mỗi phần tử là mảng: [background, tiêu đề nhỏ, tiêu đề lớn, mô tả, link, ảnh]
+   
           $banners = [
             ["bg-primary", "New Arrival", "Women Fashion", "Last call for upto 25%", "shop-grid.html", "assets/images/Node 030.png"],
             ["bg-red", "Latest Trending", "Fashion Wear", "Last call for upto 35%", "shop-grid.html", "assets/images/Rrr 02.png"],
